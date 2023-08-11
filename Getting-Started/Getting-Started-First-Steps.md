@@ -124,4 +124,4 @@ Received message: Hello, world!
 
 ## Next Steps
 
-Now that we've setup a working Selium project, it's time to learn about [reusing Selium connections](Reusing-Connections.md).
+Now that we've setup a working Selium project, it's time to learn about [reusing Selium connections](/seliumlabs/selium/wiki/Getting-Started-Reusing-Connections.md).

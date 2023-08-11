@@ -56,4 +56,4 @@ services, discover services, introduce resiliency, scale out, speed up, produce 
 or otherwise run screaming from HTTP, Selium is for you. Liberate your stack from DevOps, simplify
 your deployment pipeline and never use the word "idempotent" again.
 
-Let's [get started](./Getting-Started).
+Let's [get started](/seliumlabs/selium/wiki/Getting-Started-First-Steps).
