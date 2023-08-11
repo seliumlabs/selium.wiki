@@ -3,9 +3,9 @@
 Hello, and thanks for being part of the community! In this wiki you'll learn about Selium, its
 components and how to use them.
 
-> If at any point you find yourself thinking "I wish they'd cover ...", please
-> [start a new discussion](/seliumlabs/selium/discussions/new?category=ideas). We would really
-> value your feedback and ideas. Thanks!
+If at any point you find yourself thinking "I wish they'd cover ...", please
+[start a new discussion](/seliumlabs/selium/discussions/new?category=ideas). We would really value
+your feedback and ideas. Thanks!
 
 ## Foreword
 

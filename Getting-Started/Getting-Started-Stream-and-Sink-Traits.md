@@ -1,1 +1,0 @@
-# Stream and Sink traits

@@ -1,5 +1,3 @@
-# Getting Started
-
 Selium comprises a client library and a server binary. In order to use Selium, there are 3 basic
 steps:
 1. [Optional] Create a signed TLS certificate for your server

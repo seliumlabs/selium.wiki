@@ -5,7 +5,7 @@
    3. [Stream and Sink traits](/seliumlabs/selium/wiki/Getting-Started-Stream-and-Sink-Traits)
    4. [Codecs](/seliumlabs/selium/wiki/Getting-Started-Codecs)
    5. [Adding TLS](/seliumlabs/selium/wiki/Getting-Started-Adding-TLS)
-3. [WebAssembly](/seliumlabs/selium/wiki/WebAssembly-Home)
+3. [WebAssembly](/seliumlabs/selium/wiki/WebAssembly-Introduction)
    1. [Introduction](/seliumlabs/selium/wiki/WebAssembly-Introduction)
    2. [Stream Extensions](/seliumlabs/selium/wiki/WebAssembly-Stream-Extensions)
 4. [Custom Codecs](/seliumlabs/selium/wiki/Custom-Codecs)
