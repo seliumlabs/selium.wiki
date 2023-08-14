@@ -12,10 +12,10 @@ your feedback and ideas. Thanks!
 In my personal experience, I've found that there's nothing worse than realising that my project
 needs to use any kind of streaming platform. Gone are the days of self sufficiency, running through
 green fields, breathing in the sweet scent of independence and dancing like your company got rid of
-its pair programming policy. In its place, the bitter taste of filling out a Jira service request
-for 🤢...DevOps support. You beg for resources, writing endless justifications for your very
-existence and apologising profusely for daring to enquire as to when they might possibly look at
-your request. And NO DENNIS, I DO NOT KNOW WHAT KIND OF LOAD WE WILL BE FACING IN PRODUCTION!
+its pair programming policy. In its place, the bitter taste of filling out a service request for 🤢
+...DevOps support. You beg for resources, writing endless justifications for your very existence
+and apologising profusely for daring to enquire as to when they might possibly look at your
+request. And NO Dennis, I do not know how many cores we need in production!!
 
 In hindsight I probably should have started this foreword with "Dear Diary,".
 
