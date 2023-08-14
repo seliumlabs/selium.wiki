@@ -54,9 +54,8 @@ Selium Client is a composable library API for the Selium Server. Let's have a lo
 example:
 
 ```rust
-use futures::SinkExt;
+use futures::{SinkExt, StreamExt};
 use selium::{codecs::StringCodec, prelude::*};
-use std::time::Duration;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
