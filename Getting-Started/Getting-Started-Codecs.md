@@ -30,14 +30,14 @@ to bytes and back again, we use a codec that knows how to do it for us.
 Yep! With the help of the `serde` crate, we support sending all manner of Rust types.
 In the example below, we use the `BincodeCodec` to send a stream of `StockEvent`s.
 
-> Note that you'll need to enable the `bincode` feature in `Cargo.toml` to use this
-> example.
+You'll need to install `serde` with the _derive_ feature to follow this example:
+```bash
+$ cargo add -F derive serde
+```
 
 ```rust
-use anyhow::Result;
 use futures::SinkExt;
-use selium::codecs::BincodeCodec;
-use selium::prelude::*;
+use selium::{prelude::*, std::codecs::BincodeCodec};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -56,15 +56,18 @@ impl StockEvent {
 }
 
 #[tokio::main]
-async fn main() -> Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let connection = selium::client()
-        .keep_alive(5_000)?
-        .with_certificate_authority("certs/ca.crt")?
+        .with_certificate_authority("certs/client/ca.der")?
+        .with_cert_and_key(
+            "certs/client/localhost.der",
+            "certs/client/localhost.key.der",
+        )?
         .connect("127.0.0.1:7001")
         .await?;
 
     let mut publisher = connection
-        .publisher("/acmeco/stocks")
+        .publisher("/some/topic")
         .with_encoder(BincodeCodec::default())
         .open()
         .await?;

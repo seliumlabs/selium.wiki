@@ -1,14 +1,27 @@
 Selium comprises a client library and a server binary. In order to use Selium, there are 3 basic
 steps:
-1. [Optional] Create a signed TLS certificate for your server
+1. Create TLS certificates for your client and server
 2. Run the server binary
 3. Integrate the client library into your project
 
-## Step 1 - TLS Certificate
+## Step 1 - TLS Certificates
 
-For now, we'll ask the server to generate its own TLS certificate, so we can skip this step.
+First we need some certs to validate the client and server. Selium uses mutual TLS (_mTLS_) to
+validate both parties cryptographically, making things nice and secure.
 
-**This shortcut should only be used in development.**
+We've built a tool to make this easy, so let's install that, then mint our certs:
+
+```bash
+# Install the selium-tools CLI
+$ cargo install selium-tools
+# Use this CLI to create our certificates
+$ selium-tools gen-certs
+```
+
+You should now have a directory in the current path called `certs/`. Inside we have certs for
+the client and server, which you can move to a more convenient location if you like - the paths are
+configurable in code. Both the `client/` and `server/` directories include a copy of the
+certificate authority, which you'll need if you want to create more client certificates later.
 
 ## Step 2 - Start the Selium Server
 
@@ -18,35 +31,18 @@ copy from [crates.io](https://crates.io/crates/selium-server).
 > For production deployments you can also download prebuilt binaries from
 > [GitHub](https://github.com/orgs/seliumlabs/packages?repo_name=selium).
 
-Let's start a new server with a self-signed TLS certificate. Open a new terminal, then run the
-following commands:
+Let's start a new server with our freshly minted certs. In the same directory as your `certs/`
+folder, open a new terminal and run the following commands:
 
 ```bash
 # Install Selium server
 $ cargo install selium-server
 # Run the server
-$ selium-server --bind-addr=127.0.0.1:7001 --self-signed
+$ selium-server --bind-addr=127.0.0.1:7001
 ```
 
-After running `selium-server`, you should see output similar to this:
-
-```
-Warning! Using a self-signed certificate does not protect from
-        person-in-the-middle attacks.
-Your self-signed certificate public key is:
------BEGIN CERTIFICATE-----
-MIIBXTCCAQSgAwIBAgIUSgoESkiTRRPiNgsqu02IRHSwR2IwCgYIKoZIzj0EAwIw
-ITEfMB0GA1UEAwwWcmNnZW4gc2VsZiBzaWduZWQgY2VydDAgFw03NTAxMDEwMDAw
-MDBaGA80MDk2MDEwMTAwMDAwMFowITEfMB0GA1UEAwwWcmNnZW4gc2VsZiBzaWdu
-ZWQgY2VydDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABLj1hnnkFQh5R7ja2+mw
-AkcfXJk2r1gHGRUX2uMsFQPg2028VcFUx3e6tOMpf1JmcYj+QEwcgh5C9fR1DMge
-dtqjGDAWMBQGA1UdEQQNMAuCCWxvY2FsaG9zdDAKBggqhkjOPQQDAgNHADBEAiBL
-baHtBfjD2cZH2mzvSAFjonPkLkMuVsl6OGhE4qTX4AIgGDp+kPGEt6A6KCU4W3H1
-rVzdei/NV6RNMVO2U5Y6FaI=
------END CERTIFICATE-----
-```
-
-Note your server's self-signed public key, as we'll need to copy it in the next step.
+> The `selium-server` command will not produce any output by default, but that doesn't mean it
+> isn't working!
 
 ## Step 3 - Implement the Selium Client
 
@@ -55,12 +51,16 @@ example:
 
 ```rust
 use futures::{SinkExt, StreamExt};
-use selium::{codecs::StringCodec, prelude::*};
+use selium::{prelude::*, std::codecs::StringCodec};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let connection = selium::client()
-        .with_certificate_authority("certs/server.crt")? // your Selium server's cert
+        .with_certificate_authority("certs/client/ca.der")? // your Selium cert authority
+        .with_cert_and_key(
+            "certs/client/localhost.der",
+            "certs/client/localhost.key.der",
+        )? // your client certificates
         .connect("127.0.0.1:7001") // your Selium server's address
         .await?;
 
@@ -77,7 +77,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .await?;
 
     // Send a message and close the publisher
-    publisher.send("Hello, world!").await?;
+    publisher.send("Hello, world!".into()).await?;
     publisher.finish().await?;
 
     // Receive the message
@@ -100,19 +100,14 @@ $ cd hello-selium
 
 # Add the crate dependencies
 $ cargo add futures
-$ cargo add selium
-$ cargo add -F macros,rt-multi-thread tokio
-
-# Create a new directory to hold the server certificate
-$ mkdir certs
+$ cargo add -F std selium
+$ cargo add -F macros,rt tokio
 ```
 
 Now copy and paste the code above into `hello-selium/src/main.rs`.
 
-Finally, copy the server certificate from Step 2 (including the "BEGIN CERTIFICATE" and "END
-CERTIFICATE" lines) into `certs/server.crt`.
-
-Now let's execute the project and start exchanging some messages!
+Now let's execute the project and start exchanging some messages! Make sure your server is still
+running from the previous step.
 
 ```bash
 $ cargo run

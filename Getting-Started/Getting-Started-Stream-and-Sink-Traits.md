@@ -21,14 +21,17 @@ Let's go back to our example from previous chapters and see what we can do with 
 on a `Publisher`:
 
 ```rust
-use anyhow::Result;
 use futures::{future, stream, SinkExt, Stream, StreamExt};
-use selium::{codecs::StringCodec, prelude::*};
+use selium::{prelude::*, std::codecs::StringCodec};
 
 #[tokio::main]
-async fn main() -> Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let connection = selium::client()
-        .with_certificate_authority("certs/server.crt")? // your Selium server's cert
+        .with_certificate_authority("certs/client/ca.der")? // your Selium cert authority
+        .with_cert_and_key(
+            "certs/client/localhost.der",
+            "certs/client/localhost.key.der",
+        )? // your client certificates
         .connect("127.0.0.1:7001") // your Selium server's address
         .await?;
 
@@ -38,11 +41,11 @@ async fn main() -> Result<()> {
         .open() // opens a new stream for sending data
         .await?;
 
-    let mut sink = publisher.with(|item: &str| {
+    let mut sink = publisher.with(|item: String| {
         if item.contains('@') {
             future::ok(item)
         } else {
-            future::ok("default_email@company.org")
+            future::ok("default_email@company.org".into())
         }
     });
     sink.send_all(&mut some_stream()).await?;
@@ -50,19 +53,19 @@ async fn main() -> Result<()> {
     Ok(())
 }
 
-fn some_stream() -> impl Stream<Item = Result<&'static str>> {
+fn some_stream() -> impl Stream<Item = Result<String, Box<dyn std::error::Error>>> {
     stream::iter(vec![
-        "hello@world.com",
-        "some@example.net",
-        "notanemail.com",
+        "hello@world.com".into(),
+        "some@example.net".into(),
+        "notanemail.com".into(),
     ])
     .map(|email| Ok(email))
 }
 ```
 
-In this example, we take a stream of email addresses and optionally map invalid email
-addresses to a default email address. Of course, this is not a very useful example, but
-the Rust ecosystem is _full_ of `Stream`s and `Sink`s. Selium's native support for these
-traits allows you to slot Selium client into your libraries and applications with ease.
+In this example, we take a stream of email addresses and optionally map invalid email addresses to
+a default email address. Of course, this is not a very useful example, but the Rust ecosystem is
+_full_ of `Stream`s and `Sink`s. Selium's native support for these traits allows you to slot Selium
+client into your libraries and applications with ease.
 
 Next, let's get to grips with [codecs](/seliumlabs/selium/wiki/Getting-Started-Codecs).
