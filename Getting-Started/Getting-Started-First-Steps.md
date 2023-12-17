@@ -41,8 +41,15 @@ $ cargo install selium-server
 $ selium-server --bind-addr=127.0.0.1:7001
 ```
 
-> The `selium-server` command will not produce any output by default, but that doesn't mean it
-> isn't working!
+The `selium-server` command will not produce any output by default, but that doesn't mean it
+isn't working! You can increase logging using the verbosity flag:
+
+```bash
+$ selium-server -v # Warnings only
+$ selium-server -vv # Info
+$ selium-server -vvv # Debug
+$ selium-server -vvvv # Trace
+```
 
 ## Step 3 - Implement the Selium Client
 
@@ -55,13 +62,14 @@ use selium::{prelude::*, std::codecs::StringCodec};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let connection = selium::client()
+    let connection = selium::custom() // connect to your own Selium server
+        .endpoint("127.0.0.1:7001") // your Selium server's address
         .with_certificate_authority("certs/client/ca.der")? // your Selium cert authority
         .with_cert_and_key(
             "certs/client/localhost.der",
             "certs/client/localhost.key.der",
         )? // your client certificates
-        .connect("127.0.0.1:7001") // your Selium server's address
+        .connect()
         .await?;
 
     let mut publisher = connection

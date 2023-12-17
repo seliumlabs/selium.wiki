@@ -26,13 +26,14 @@ use selium::{prelude::*, std::codecs::StringCodec};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let connection = selium::client()
+    let connection = selium::custom()
+        .endpoint("127.0.0.1:7001")
         .with_certificate_authority("certs/client/ca.der")? // your Selium cert authority
         .with_cert_and_key(
             "certs/client/localhost.der",
             "certs/client/localhost.key.der",
         )? // your client certificates
-        .connect("127.0.0.1:7001") // your Selium server's address
+        .connect() // your Selium server's address
         .await?;
 
     let publisher = connection

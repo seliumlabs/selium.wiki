@@ -57,13 +57,14 @@ impl StockEvent {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let connection = selium::client()
+    let connection = selium::custom()
+        .endpoint("127.0.0.1:7001")
         .with_certificate_authority("certs/client/ca.der")?
         .with_cert_and_key(
             "certs/client/localhost.der",
             "certs/client/localhost.key.der",
         )?
-        .connect("127.0.0.1:7001")
+        .connect()
         .await?;
 
     let mut publisher = connection

@@ -6,7 +6,7 @@ Let's have another look at that code from the previous chapter:
 
 ```rust
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let connection = selium::client()
+    let connection = selium::custom()
         ...
 
     let mut publisher = connection
