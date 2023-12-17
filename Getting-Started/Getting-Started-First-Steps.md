@@ -124,4 +124,4 @@ Received message: Hello, world!
 
 ## Next Steps
 
-Now that we've setup a working Selium publish/subscribe project, did you know you can [also use RPC?](/seliumlabs/selium/wiki/Getting-Started-Request-Reply).
+We've just setup a working Selium publish/subscribe project, but did you know [you can also use RPC?](/seliumlabs/selium/wiki/Getting-Started-Request-Reply)
