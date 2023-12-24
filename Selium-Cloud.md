@@ -1,0 +1,57 @@
+Selium Cloud (Beta) consists of a managed Selium Server, authentication, certificate
+management, dashboard and technical support. If you want a hands-free, production-ready
+solution for all of your software comms, backed by the people that made Selium, this is
+for you.
+
+## Getting Started
+
+#### 1. Sign up
+To get started with Selium Cloud, you'll [need an account!](https://www.selium.com/#CTA)
+Selium Cloud is free for life, and super affordable as you grow with us.
+
+#### 2. Create your first certificate
+Once you've got your account, login to the Selium Cloud dashboard at
+[cloud.selium.io](https://cloud.selium.io). From here, you can create TLS certificates
+for each client on your account.
+
+After logging in, you should see a screen like this:
+
+[[/seliumcloud/selium/blob/wiki/resources/dashboard.png|alt=Dashboard]]
+
+To create a certificate, fill in a name for your client, e.g. "web1.example.com", then
+click the submit button. After a moment you should see a dialog box like this:
+
+[[/seliumcloud/selium/blob/wiki/resources/add_cert.png|alt=Add-Certificate]]
+
+**Make sure you download the private key as you cannot download it again!**
+
+Add the public and private keys to your project and you're ready to start using Selium.
+
+## Basic Usage
+
+Selium Cloud's API feels just like running your own Selium server. The only difference is
+when establishing a connection to the server. Instead of using `selium::custom()` to
+connect to your own server, use `selium::cloud()` to connect to the cloud:
+
+```rust
+let connection = selium::cloud()
+    .with_cert_and_key(
+        "./web1.example.com.der",
+        "./web1.example.com.key.der",
+    )?
+    .connect()
+    .await?;
+```
+
+Note that when using `selium::cloud()`, you won't need to specify a CA path or endpoint.
+These details are baked into the Selium client for your convenience.
+
+### IMPORTANT NOTE!
+
+**You must compile your code with the `--release` flag for both testing and production
+use. This is so the Selium client knows to use the _production_ Certificate Authority!**
+
+If you don't do this, you will not be able to connect to Selium.
+
+> N.B. We know this isn't ideal, and likely we'll be removing this restriction in future
+> versions. We'd love your feedback on this too!
