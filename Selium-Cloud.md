@@ -16,12 +16,12 @@ for each client on your account.
 
 After logging in, you should see a screen like this:
 
-[[/seliumcloud/selium.wiki/blob/master/resources/dashboard.png|alt=Dashboard]]
+<img width="1280" alt="dashboard" src="https://github.com/seliumlabs/selium/assets/3638076/74ec20ee-5999-4381-b265-cab814eac8c6">
 
 To create a certificate, fill in a name for your client, e.g. "web1.example.com", then
 click the submit button. After a moment you should see a dialog box like this:
 
-[[/seliumcloud/selium.wiki/blob/master/resources/add_cert.png|alt=Add-Certificate]]
+<img width="1280" alt="dashboard" src="https://github.com/seliumlabs/selium/assets/3638076/cc6a3344-0d20-4854-a5ba-4b9faed7dd99">
 
 **Make sure you download the private key as you cannot download it again!**
 
