@@ -21,7 +21,7 @@ After logging in, you should see a screen like this:
 To create a certificate, fill in a name for your client, e.g. "web1.example.com", then
 click the submit button. After a moment you should see a dialog box like this:
 
-<img width="1388" alt="Add client" src="https://github.com/seliumlabs/selium/assets/3638076/cf2ab47c-86d3-4f4f-a94c-8b26ca425303">
+<img width="800" alt="Add client" src="https://github.com/seliumlabs/selium/assets/3638076/cf2ab47c-86d3-4f4f-a94c-8b26ca425303">
 
 **Make sure you download the private key as you cannot download it again!**
 
