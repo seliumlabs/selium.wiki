@@ -52,6 +52,8 @@ Each Selium Cloud account is linked to a unique _namespace_. This is used to dis
 your data from other accounts, and is linked to every certificate you create. You can find
 your namespace on the Selium Cloud dashboard:
 
+<img width="800" alt="Namespace" src="https://github.com/seliumlabs/selium/assets/3638076/f5b9761b-da92-4d5c-9611-471e92ddd20c">
+
 To use your namespace, simply prepend it to every topic name. For example, to publish the
 topic "retail-transactions", you would code the following:
 
