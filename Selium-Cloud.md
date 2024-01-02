@@ -29,7 +29,7 @@ Add the public and private keys to your project and you're ready to start using 
 
 ## Basic Usage
 
-Selium Cloud's API feels just like running your own Selium server. The only difference is
+Selium Cloud's API feels just like running your own Selium server. The main difference is
 when establishing a connection to the server. Instead of using `selium::custom()` to
 connect to your own server, use `selium::cloud()` to connect to the cloud:
 
@@ -45,6 +45,22 @@ let connection = selium::cloud()
 
 Note that when using `selium::cloud()`, you won't need to specify a CA path or endpoint.
 These details are baked into the Selium client for your convenience.
+
+#### Namespaces
+
+Each Selium Cloud account is linked to a unique _namespace_. This is used to distinguish
+your data from other accounts, and is linked to every certificate you create. You can find
+your namespace on the Selium Cloud dashboard:
+
+To use your namespace, simply prepend it to every topic name. For example, to publish the
+topic "retail-transactions", you would code the following:
+
+```rust
+let mut publisher = connection
+    .publisher("/example/retail-transactions")
+    ...
+    .await?;
+```
 
 ### IMPORTANT NOTE!
 
